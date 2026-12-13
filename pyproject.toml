@@ -1,6 +1,6 @@
 [project]
 name = "xfc-format-vector"
-version = "0.1.0"
+version = "1.0.0"
 description = "Internal vector graphics format (xfc/vector): pages of normalized SVG"
 readme = "README.md"
 license = "MIT"

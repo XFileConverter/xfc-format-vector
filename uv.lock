@@ -95,7 +95,7 @@ source = { git = "https://github.com/XFileConverter/xfc-core?branch=main#1ca6278
 
 [[package]]
 name = "xfc-format-vector"
-version = "0.1.0"
+version = "1.0.0"
 source = { editable = "." }
 
 [package.dev-dependencies]
