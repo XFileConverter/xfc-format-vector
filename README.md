@@ -11,6 +11,34 @@ Internal vector graphics format (xfc/vector): pages of normalized SVG
 Part of [XFileConverter](https://github.com/XFileConverter). See
 [xfc-docs](https://github.com/XFileConverter/xfc-docs) for the architecture and conventions.
 
+## The format
+
+`xfc/vector` (version 1) is one drawing, or several pages of drawings, as **normalized SVG**:
+the SVG standard is the data model, so any vector library can read and write it.
+
+| Field | Meaning |
+|---|---|
+| `pages` | one or more `Page`: `svg` (normalized SVG text), `width` / `height` in CSS px (96/in, `None` = not stated), `name` |
+| `title` | document title, if any |
+| `extra` | other JSON-compatible metadata |
+
+Normalized SVG starts with the root `<svg>` (no XML declaration, DOCTYPE or entities), declares
+the SVG namespace as the default namespace and every other namespace on the root, so it is valid
+standalone XML **and** can be pasted unchanged into an HTML page. Between processes each page
+travels as one UTF-8 buffer.
+
+```python
+from xfc_format_vector import Vector, parse_svg
+
+page = parse_svg(open("logo.svg", "rb").read())  # any SVG → normalized Page
+vector = Vector([page], title="Logo")
+root = page.root()  # ElementTree element, for editing
+```
+
+Helpers: `parse_svg`, `serialize` / `page_from_element` (ElementTree → normalized SVG),
+`parse_length`, `svg_size`, `rename_ids` (keep ids unique when pages share a document).
+Standard library only.
+
 ## Development
 
 With the [devkit](https://xfileconverter.github.io/xfc-docs/making-modules/) in an

@@ -43,10 +43,11 @@ platforms = ["linux", "macos", "windows"]
 id = "xfc/vector"
 internal = true
 version = 1
-label = "Internal vector graphics format (xfc/vector): pages of normalized SVG"
-# The class that carries this format between processes, with __xfc_dump__() and
-# __xfc_load__(meta, buffers); see xfc-core's DESIGN.md.
-# api = "xfc_format_vector.api:Vector"
+label = "Vector graphics (internal)"
+category = "image"
+# The class that carries this format between processes (__xfc_dump__ / __xfc_load__).
+api = "xfc_format_vector:Vector"
+features = ["multi-page", "animation"]
 
 # Persistent per-module settings, stored in <root>/config/fmt.vector.toml.
 # [tool.xfc.config]
